@@ -13,31 +13,41 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         @foreach($packages as $pkg)
-            <div class="bg-white rounded-3xl border border-gray-200/80 p-8 flex flex-col justify-between hover:shadow-xl transition relative group">
+            <div class="bg-white rounded-3xl border border-gray-200/80 overflow-hidden flex flex-col justify-between hover:shadow-xl transition relative group">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3.5 py-1 rounded-full bg-forest-100 text-forest-800 text-xs font-bold">
-                            Siap Kemah
-                        </span>
-                        <span class="text-xs text-gray-400 font-semibold">Deposit: {{ formatRupiah($pkg->deposit) }}</span>
-                    </div>
-
-                    <h2 class="text-2xl font-black text-gray-900 mb-2">{{ $pkg->name }}</h2>
-                    <p class="text-gray-500 text-xs leading-relaxed mb-6">{{ $pkg->description }}</p>
-
-                    <!-- Items Breakdown List -->
-                    <div class="space-y-3 pt-6 border-t border-gray-100 mb-8">
-                        <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">Daftar Komponen Paket:</span>
-                        @foreach($pkg->items as $item)
-                            <div class="flex items-center justify-between text-xs text-gray-700 p-2.5 rounded-xl bg-gray-50/80">
-                                <span class="font-medium">{{ $item->equipment ? $item->equipment->name : 'Alat' }}</span>
-                                <span class="font-extrabold text-forest-700 bg-white px-2.5 py-0.5 rounded-md border border-gray-100">{{ $item->qty }} unit</span>
+                    @if($pkg->image_url)
+                        <div class="h-48 w-full bg-gray-100 overflow-hidden relative">
+                            <img src="{{ $pkg->image_url }}" alt="{{ $pkg->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-forest-800 text-xs font-bold shadow-sm">
+                                    Paket Siap Kemah
+                                </span>
                             </div>
-                        @endforeach
+                        </div>
+                    @endif
+
+                    <div class="p-6 sm:p-8 pb-0">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-gray-400 font-semibold">Deposit: {{ formatRupiah($pkg->deposit) }}</span>
+                        </div>
+
+                        <h2 class="text-2xl font-black text-gray-900 mb-2">{{ $pkg->name }}</h2>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-6">{{ $pkg->description }}</p>
+
+                        <!-- Items Breakdown List -->
+                        <div class="space-y-3 pt-6 border-t border-gray-100 mb-8">
+                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">Daftar Komponen Paket:</span>
+                            @foreach($pkg->items as $item)
+                                <div class="flex items-center justify-between text-xs text-gray-700 p-2.5 rounded-xl bg-gray-50/80">
+                                    <span class="font-medium">{{ $item->equipment ? $item->equipment->name : 'Alat' }}</span>
+                                    <span class="font-extrabold text-forest-700 bg-white px-2.5 py-0.5 rounded-md border border-gray-100">{{ $item->qty }} unit</span>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
-                <div class="pt-6 border-t border-gray-100">
+                <div class="p-6 sm:p-8 pt-6 border-t border-gray-100">
                     <div class="mb-4">
                         <span class="text-xs text-gray-400 block font-medium">Harga Paket Sewa:</span>
                         <div class="flex items-baseline gap-1.5">

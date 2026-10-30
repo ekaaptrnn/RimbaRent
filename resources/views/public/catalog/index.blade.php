@@ -57,25 +57,36 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-10">
             @foreach($equipments as $eq)
                 <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden flex flex-col justify-between hover:shadow-lg transition group">
-                    <div class="p-5">
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-0.5 rounded-full bg-cream-200 text-forest-900 text-[11px] font-bold">
-                                {{ $eq->category ? $eq->category->name : 'Outdoor' }}
-                            </span>
-                            <span class="text-[11px] font-semibold text-gray-500">Stok: {{ $eq->total_stock }}</span>
+                    <div>
+                        <div class="h-44 w-full bg-gray-100 overflow-hidden relative">
+                            <img src="{{ $eq->image_url ?: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=600&q=80' }}" 
+                                 alt="{{ $eq->name }}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-forest-900 text-[11px] font-bold shadow-sm">
+                                    {{ $eq->category ? $eq->category->name : 'Outdoor' }}
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2 py-0.5 rounded-full bg-forest-900/80 backdrop-blur-sm text-cream-100 text-[10px] font-semibold">
+                                    Stok: {{ $eq->total_stock }}
+                                </span>
+                            </div>
                         </div>
 
-                        <h3 class="font-bold text-gray-900 text-base mb-2 group-hover:text-forest-600 transition leading-snug">
-                            <a href="{{ route('catalog.show', $eq->id) }}">{{ $eq->name }}</a>
-                        </h3>
+                        <div class="p-5">
+                            <h3 class="font-bold text-gray-900 text-base mb-2 group-hover:text-forest-600 transition leading-snug">
+                                <a href="{{ route('catalog.show', $eq->id) }}">{{ $eq->name }}</a>
+                            </h3>
 
-                        <p class="text-gray-500 text-xs line-clamp-2 leading-relaxed mb-4">
-                            {{ $eq->description }}
-                        </p>
+                            <p class="text-gray-500 text-xs line-clamp-2 leading-relaxed mb-4">
+                                {{ $eq->description }}
+                            </p>
 
-                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                            <span>Uang Jaminan:</span>
-                            <span class="font-bold text-gray-700">{{ formatRupiah($eq->deposit) }}</span>
+                            <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                                <span>Uang Jaminan:</span>
+                                <span class="font-bold text-gray-700">{{ formatRupiah($eq->deposit) }}</span>
+                            </div>
                         </div>
                     </div>
 

@@ -19,13 +19,16 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <!-- Visual & Spec Left -->
         <div class="lg:col-span-7 space-y-6">
-            <div class="bg-white p-8 rounded-3xl border border-gray-200/80 shadow-sm">
-                <div class="w-24 h-24 rounded-2xl bg-forest-50 border border-forest-100 text-forest-700 flex items-center justify-center mb-6">
-                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                </div>
-
-                <div class="inline-block px-3 py-1 rounded-full bg-cream-200 text-forest-900 text-xs font-bold mb-3">
-                    {{ $equipment->category ? $equipment->category->name : 'Outdoor' }}
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-sm">
+                <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-6 bg-gray-100 border border-gray-200 relative">
+                    <img src="{{ $equipment->image_url ?: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80' }}" 
+                         alt="{{ $equipment->name }}" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-forest-900 text-xs font-bold shadow">
+                            {{ $equipment->category ? $equipment->category->name : 'Outdoor' }}
+                        </span>
+                    </div>
                 </div>
 
                 <h1 class="text-2xl sm:text-3xl font-black text-gray-900 mb-4">{{ $equipment->name }}</h1>

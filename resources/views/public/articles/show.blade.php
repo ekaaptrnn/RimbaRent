@@ -19,6 +19,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <!-- Main Article Content -->
         <article class="lg:col-span-8 bg-white p-6 sm:p-10 rounded-3xl border border-gray-200/80 shadow-sm">
+            @if($article->cover_url)
+                <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-6 bg-gray-100 border border-gray-200">
+                    <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
+                </div>
+            @endif
+
             <div class="flex items-center gap-3 text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
                 <span class="font-bold text-forest-700 bg-forest-50 px-3 py-1 rounded-full">Outdoor Knowledge</span>
                 <span>Dipublikasikan: <strong>{{ formatTanggalID($article->published_at) }}</strong></span>

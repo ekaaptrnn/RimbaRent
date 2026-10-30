@@ -43,12 +43,24 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FDFCF9;
-            color: #1B3B24;
+            background-color: #F8F6F0;
+            color: #172B1E;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Topographic contour pattern */
+        .bg-topo-subtle {
+            background-image: radial-gradient(#18311E 0.75px, transparent 0.75px), radial-gradient(#18311E 0.75px, #F8F6F0 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-opacity: 0.05;
         }
         @media print {
             .no-print {
@@ -68,14 +80,14 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-forest-600 flex items-center justify-center text-white shadow-md shadow-forest-600/20 group-hover:bg-forest-700 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11"/>
+                    <div class="w-11 h-11 rounded-xl bg-[#18311E] flex items-center justify-center text-white shadow-md border border-forest-700 group-hover:bg-forest-600 transition">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M10 21V12h4v9"/>
                         </svg>
                     </div>
                     <div>
-                        <span class="text-2xl font-extrabold text-forest-900 tracking-tight">Rimba<span class="text-rimbaAccent-500">Rent</span></span>
-                        <span class="block text-[10px] font-semibold text-gray-500 uppercase tracking-widest">Sewa Alat Camping</span>
+                        <span class="text-2xl font-black text-forest-900 tracking-tight leading-none block">Rimba<span class="text-rimbaAccent-500">Rent</span></span>
+                        <span class="text-[9px] font-mono-tech font-bold text-forest-700 tracking-widest block uppercase mt-0.5">OUTFITTER & EXPEDITION GEAR</span>
                     </div>
                 </a>
 
@@ -253,18 +265,22 @@
                 <!-- Col 1: Brand Info -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-forest-600 flex items-center justify-center text-white">
+                        <div class="w-10 h-10 rounded-xl bg-forest-800 border border-forest-700 flex items-center justify-center text-emerald-400">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M10 21V12h4v9"/>
                             </svg>
                         </div>
-                        <span class="text-2xl font-black text-white tracking-tight">Rimba<span class="text-rimbaAccent-500">Rent</span></span>
+                        <div>
+                            <span class="text-2xl font-black text-white tracking-tight leading-none block">Rimba<span class="text-rimbaAccent-500">Rent</span></span>
+                            <span class="text-[9px] font-mono-tech text-forest-400 tracking-wider block uppercase mt-0.5">OUTFITTER & EXPEDITION GEAR</span>
+                        </div>
                     </div>
-                    <p class="text-sm text-cream-300 leading-relaxed">
-                        Layanan persewaan alat camping dan pendakian gunung berkualitas tinggi, higienis, dan teruji keselamatan untuk petualangan alam terbaik Anda.
+                    <p class="text-xs text-cream-300 leading-relaxed font-normal">
+                        Layanan persewaan alat camping dan ekspedisi pendakian gunung di Indonesia. Unit steril, teruji cuaca gunung tropis, dengan sistem escrow deposit aman dan garansi refund 100%.
                     </p>
-                    <div class="flex items-center gap-3 text-cream-400">
-                        <span class="text-xs font-semibold">Buka Setiap Hari: 08:00 - 21:00 WIB</span>
+                    <div class="flex items-center gap-2 text-forest-400 text-xs font-mono-tech">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>BASECAMP: BUKA SETIAP HARI 08.00 - 21.00 WIB</span>
                     </div>
                 </div>
 

@@ -15,6 +15,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class StockBookingTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected StockService $stockService;
     protected BookingService $bookingService;
 
@@ -52,6 +54,7 @@ class StockBookingTest extends TestCase
 
         // Booking 1: 10 Nov - 13 Nov, 1 unit (CONFIRMED)
         $b1 = Booking::create([
+            'id' => (string) \Illuminate\Support\Str::uuid(),
             'code' => 'RR-TEST-001',
             'user_id' => $user->id,
             'contact_name' => 'Tester 1',
@@ -59,6 +62,7 @@ class StockBookingTest extends TestCase
             'contact_email' => 'tester1@test.com',
             'start_date' => '2026-11-10',
             'end_date' => '2026-11-13',
+            'days' => 4,
             'status' => 'CONFIRMED',
             'payment_status' => 'PAID',
             'subtotal' => 200000,
@@ -67,29 +71,29 @@ class StockBookingTest extends TestCase
         ]);
 
         BookingItem::create([
+            'id' => (string) \Illuminate\Support\Str::uuid(),
             'booking_id' => $b1->id,
             'equipment_id' => $equipment->id,
             'qty' => 1,
-            'daily_price' => 50000,
-            'subtotal' => 200000,
+            'unit_price' => 50000,
         ]);
 
         // Scenario A: Overlapping dates (11 Nov - 12 Nov) -> available should be 2 - 1 = 1
         $availOverlap = $this->stockService->getAvailableStock($equipment->id, '2026-11-11', '2026-11-12');
-        $this->assertEquals(1, $availOverlap);
+        $this->assertEquals(1, $availOverlap['available']);
 
         // Scenario B: Non-overlapping dates before (05 Nov - 08 Nov) -> available should be 2
         $availBefore = $this->stockService->getAvailableStock($equipment->id, '2026-11-05', '2026-11-08');
-        $this->assertEquals(2, $availBefore);
+        $this->assertEquals(2, $availBefore['available']);
 
         // Scenario C: Non-overlapping dates after (15 Nov - 18 Nov) -> available should be 2
         $availAfter = $this->stockService->getAvailableStock($equipment->id, '2026-11-15', '2026-11-18');
-        $this->assertEquals(2, $availAfter);
+        $this->assertEquals(2, $availAfter['available']);
 
         // Scenario D: CANCELLED booking must release stock
         $b1->update(['status' => 'CANCELLED']);
         $availCancelled = $this->stockService->getAvailableStock($equipment->id, '2026-11-11', '2026-11-12');
-        $this->assertEquals(2, $availCancelled, 'Cancelled booking must immediately release stock');
+        $this->assertEquals(2, $availCancelled['available'], 'Cancelled booking must immediately release stock');
 
         // Clean up
         $b1->items()->delete();

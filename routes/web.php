@@ -40,6 +40,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/katalog/{id}', [CatalogController::class, 'show'])->name('catalog.show');
+Route::get('/katalog/{id}/ketersediaan', [CatalogController::class, 'availability'])->name('catalog.availability');
 
 Route::get('/paket', [PackageController::class, 'index'])->name('packages.index');
 

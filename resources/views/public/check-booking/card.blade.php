@@ -24,7 +24,7 @@
         .qr-frame { width: 44mm; height: 44mm; padding: 1.5mm; border: 2px solid #2F5D3A; border-radius: 8px; background: #fff; }
         .qr-frame svg { width: 100%; height: 100%; display: block; }
         .qr small { display: block; margin-top: 1.5mm; font-size: 8.5px; font-weight: 700; letter-spacing: 1px; color: #6B7280; }
-        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 6mm 0; padding: 4mm; background: #FBF9F4; border: 1px solid #EDE4D4; border-radius: 10px; }
+        .grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3mm; margin: 6mm 0; padding: 4mm; background: #FBF9F4; border: 1px solid #EDE4D4; border-radius: 10px; }
         .label { display: block; font-size: 9px; color: #6B7280; font-weight: 600; margin-bottom: 0.8mm; }
         .value { font-size: 12px; font-weight: 700; word-break: break-word; }
         h2 { font-size: 13px; margin: 0 0 3mm; }
@@ -34,7 +34,7 @@
         .center { text-align: center; }
         .right { text-align: right; }
         .box { display: inline-block; width: 5mm; height: 5mm; border: 1.5px solid #4B5563; border-radius: 1mm; }
-        .condition { font-size: 9.5px; color: #4B5563; white-space: nowrap; }
+        .condition { font-size: 9px; color: #4B5563; white-space: nowrap; }
         .condition .box { width: 3.5mm; height: 3.5mm; vertical-align: -0.6mm; margin: 0 0.8mm 0 2mm; }
         .summary { display: flex; justify-content: space-between; gap: 8mm; margin-top: 6mm; }
         .rules { flex: 1; font-size: 10px; line-height: 1.55; color: #374151; }
@@ -53,7 +53,19 @@
         @media print {
             body { background: #fff; padding: 0; }
             .toolbar { display: none; }
-            .sheet { max-width: none; border-radius: 0; }
+            /* Versi cetak dipadatkan agar muat 1 halaman A4 (sampai ±10 jenis alat) */
+            .sheet { max-width: none; border-radius: 0; border-width: 1.5px; padding: 6mm; }
+            .header { padding-bottom: 4mm; }
+            .title { margin-top: 3mm; }
+            .qr-frame { width: 36mm; height: 36mm; }
+            .grid { margin: 4mm 0; padding: 3mm; gap: 2mm; }
+            th, td { padding: 1.4mm 2mm; }
+            .summary { margin-top: 4mm; }
+            .signatures { margin-top: 5mm; }
+            .sign-space { height: 13mm; }
+            .footer { margin-top: 4mm; }
+            thead { display: table-header-group; }
+            tr, .summary, .signatures, .footer { break-inside: avoid; page-break-inside: avoid; }
         }
     </style>
 </head>
@@ -85,8 +97,8 @@
             <div><span class="label">Tanggal Kembali</span><span class="value">{{ formatTanggalID($booking->end_date) }}</span></div>
             <div><span class="label">Email</span><span class="value">{{ $booking->contact_email }}</span></div>
             <div><span class="label">Durasi</span><span class="value">{{ $booking->days }} hari</span></div>
-            <div><span class="label">Paket</span><span class="value">{{ $booking->package ? $booking->package->name . ' x' . $booking->package_qty : 'Alat satuan' }}</span></div>
             <div><span class="label">Pembayaran</span><span class="value">{{ $booking->payment_status === 'PAID' ? 'LUNAS' : $booking->payment_status }}</span></div>
+            <div><span class="label">Paket</span><span class="value">{{ $booking->package ? $booking->package->name . ' x' . $booking->package_qty : 'Alat satuan' }}</span></div>
         </div>
 
         <h2>Checklist Fisik Alat ({{ $booking->items->sum('qty') }} unit)</h2>
@@ -98,7 +110,7 @@
                     <th class="center" style="width: 16mm;">Jumlah</th>
                     <th class="center" style="width: 18mm;">Diambil</th>
                     <th class="center" style="width: 18mm;">Kembali</th>
-                    <th style="width: 58mm;">Kondisi saat kembali</th>
+                    <th style="width: 50mm;">Kondisi saat kembali</th>
                 </tr>
             </thead>
             <tbody>

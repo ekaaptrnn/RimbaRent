@@ -41,7 +41,7 @@
 
             @if($qrSvg)
                 <div class="flex flex-col items-center sm:items-end">
-                    <div class="p-2 bg-white border-2 border-forest-600 rounded-2xl shadow-sm w-36 h-36 [&>svg]:w-full [&>svg]:h-full">
+                    <div class="p-2 bg-white border-2 border-forest-600 rounded-2xl shadow-sm w-36 h-36">
                         {!! $qrSvg !!}
                     </div>
                     <span class="text-[10px] font-mono text-gray-400 mt-1 font-bold">SCAN DI GERAI RIMBARENT</span>

@@ -54,7 +54,7 @@ class CheckBookingController extends Controller
         }
 
         $booking->load(['items.equipment', 'package', 'cancelRequests']);
-        $qrSvg = in_array($booking->status, self::CARD_STATUSES, true) ? $this->makeQrSvg($booking, 132) : null;
+        $qrSvg = in_array($booking->status, self::CARD_STATUSES, true) ? $this->makeQrSvg($booking, 124) : null;
 
         return view('public.check-booking.result', compact('booking', 'qrSvg'));
     }

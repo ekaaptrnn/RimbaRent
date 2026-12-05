@@ -439,11 +439,11 @@
 
         let html = '';
         if (data.package_summary) {
-            html += '<div class="flex justify-between gap-2 font-semibold text-gray-800"><span>' + escapeHtml(data.package_summary.name) + ' &times; ' + data.package_summary.qty + '</span><span>' + rupiah(data.subtotal) + '</span></div>';
+            html += '<div class="flex justify-between gap-2 font-semibold text-gray-800"><span>' + escapeHtml(data.package_summary.name) + ' &times; ' + data.package_summary.qty + '</span><span class="whitespace-nowrap">' + rupiah(data.subtotal) + '</span></div>';
             html += '<div class="text-[11px] text-gray-400">Isi: ' + data.items_summary.map((i) => i.qty + 'x ' + escapeHtml(i.equipment_name)).join(', ') + '</div>';
         } else {
             data.items_summary.forEach((item) => {
-                html += '<div class="flex justify-between gap-2"><span>' + escapeHtml(item.equipment_name) + ' &times; ' + item.qty + ' &times; ' + data.days + ' hr</span><span class="font-semibold text-gray-800">' + rupiah(item.subtotal) + '</span></div>';
+                html += '<div class="flex justify-between gap-2"><span>' + escapeHtml(item.equipment_name) + ' &times; ' + item.qty + ' &times; ' + data.days + ' hr</span><span class="font-semibold text-gray-800 whitespace-nowrap">' + rupiah(item.subtotal) + '</span></div>';
             });
         }
         summaryLines.innerHTML = html || '<p class="text-gray-400">Belum ada alat dipilih.</p>';

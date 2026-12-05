@@ -31,8 +31,10 @@ class StockService
 
         $usedStock = BookingItem::where('equipment_id', $equipmentId)
             ->whereHas('booking', function ($query) use ($startDate, $endDate, $now) {
-                $query->where('start_date', '<=', $endDate)
-                    ->where('end_date', '>=', $startDate)
+                // whereDate: bandingkan TANGGAL saja. Di SQLite kolom date tersimpan "2027-01-10 00:00:00",
+                // sehingga where('start_date', '<=', '2027-01-10') biasa salah di hari batas.
+                $query->whereDate('start_date', '<=', $endDate)
+                    ->whereDate('end_date', '>=', $startDate)
                     ->where(function ($q) use ($now) {
                         $q->whereIn('status', ['CONFIRMED', 'PICKED_UP'])
                             ->orWhere(function ($sub) use ($now) {

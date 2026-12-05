@@ -163,7 +163,13 @@ class BookingService
         // Prepare items list to check stock
         $itemsToBook = [];
         if (!empty($data['package_id'])) {
-            $expanded = $this->stockService->expandPackageToItems($data['package_id'], (int) ($data['package_qty'] ?? 1));
+            $isActivePackage = Package::where('id', $data['package_id'])->where('is_active', true)->exists();
+            if (!$isActivePackage) {
+                throw new \Exception('Paket tidak ditemukan atau sedang tidak disewakan');
+            }
+
+            $data['package_qty'] = max(1, (int) ($data['package_qty'] ?? 1));
+            $expanded = $this->stockService->expandPackageToItems($data['package_id'], $data['package_qty']);
             foreach ($expanded as $exp) {
                 $itemsToBook[] = [
                     'equipment_id' => $exp['equipment_id'],
@@ -172,16 +178,35 @@ class BookingService
                 ];
             }
         } elseif (!empty($data['items'])) {
-            $equipments = Equipment::whereIn('id', array_column($data['items'], 'equipment_id'))->get()->keyBy('id');
+            // Abaikan alat ber-qty 0 dan gabungkan alat yang sama,
+            // supaya stoknya tidak dicek dua kali secara terpisah (bisa lolos padahal melebihi stok).
+            $requested = [];
             foreach ($data['items'] as $item) {
-                $eq = $equipments->get($item['equipment_id']);
-                if (!$eq) throw new \Exception("Alat tidak ditemukan");
+                $equipmentId = $item['equipment_id'] ?? null;
+                $qty = (int) ($item['qty'] ?? 0);
+                if (empty($equipmentId) || $qty <= 0) {
+                    continue;
+                }
+                $requested[$equipmentId] = ($requested[$equipmentId] ?? 0) + $qty;
+            }
+
+            if (empty($requested)) {
+                throw new \Exception('Pilih setidaknya satu alat atau paket');
+            }
+
+            $equipments = Equipment::whereIn('id', array_keys($requested))->where('is_active', true)->get()->keyBy('id');
+            foreach ($requested as $equipmentId => $qty) {
+                $eq = $equipments->get($equipmentId);
+                if (!$eq) throw new \Exception("Alat tidak ditemukan atau sedang tidak disewakan");
                 $itemsToBook[] = [
-                    'equipment_id' => $item['equipment_id'],
-                    'qty' => (int) $item['qty'],
+                    'equipment_id' => (string) $equipmentId,
+                    'qty' => $qty,
                     'unit_price' => $eq->daily_rate,
                 ];
             }
+
+            // Pakai daftar yang sudah dirapikan untuk perhitungan harga
+            $data['items'] = array_map(fn ($i) => ['equipment_id' => $i['equipment_id'], 'qty' => $i['qty']], $itemsToBook);
         } else {
             throw new \Exception('Pilih setidaknya satu alat atau paket');
         }
@@ -190,6 +215,12 @@ class BookingService
         $code = $this->generateBookingCode($start);
 
         return DB::transaction(function () use ($data, $userId, $start, $end, $days, $quote, $code, $itemsToBook) {
+            // Kunci baris alat yang dipesan (SELECT ... FOR UPDATE) supaya dua pelanggan yang
+            // memesan unit terakhir pada detik yang sama diproses bergantian, bukan bersamaan.
+            Equipment::whereIn('id', array_unique(array_column($itemsToBook, 'equipment_id')))
+                ->lockForUpdate()
+                ->get();
+
             // Lock and verify stock inside transaction
             $stockCheck = $this->stockService->checkBatchStock(
                 array_map(fn($i) => ['equipment_id' => $i['equipment_id'], 'qty' => $i['qty']], $itemsToBook),

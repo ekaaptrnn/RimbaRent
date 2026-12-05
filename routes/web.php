@@ -51,6 +51,7 @@ Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index'
 Route::post('/kontak', [ContactController::class, 'submit'])->name('contact.submit');
 
 Route::get('/reservasi', [ReservationController::class, 'index'])->name('reservation.index');
+Route::get('/reservasi/ketersediaan', [ReservationController::class, 'availability'])->name('reservation.availability');
 Route::post('/reservasi/quote', [ReservationController::class, 'quote'])->name('reservation.quote');
 Route::post('/reservasi', [ReservationController::class, 'store'])->name('reservation.store');
 Route::get('/reservasi/sukses/{code}', [ReservationController::class, 'success'])->name('reservation.success');

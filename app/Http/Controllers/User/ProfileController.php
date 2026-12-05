@@ -18,7 +18,15 @@ class ProfileController extends Controller
             ->take(3)
             ->get();
 
-        return view('user.profile', compact('user', 'recentBookings'));
+        // Ringkasan singkat untuk kartu statistik di halaman profil
+        $stats = [
+            'total' => $user->bookings()->count(),
+            'menunggu' => $user->bookings()->where('status', 'PENDING_PAYMENT')->count(),
+            'aktif' => $user->bookings()->whereIn('status', ['CONFIRMED', 'PICKED_UP', 'RETURNED'])->count(),
+            'selesai' => $user->bookings()->where('status', 'COMPLETED')->count(),
+        ];
+
+        return view('user.profile', compact('user', 'recentBookings', 'stats'));
     }
 
     public function update(Request $request)

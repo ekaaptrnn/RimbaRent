@@ -76,6 +76,21 @@
 
         <!-- Recent Bookings Right -->
         <div class="lg:col-span-5 space-y-6">
+            <!-- Booking stats -->
+            <div class="grid grid-cols-2 gap-3">
+                @foreach([
+                    ['label' => 'Total Booking', 'value' => $stats['total'], 'status' => 'semua', 'tone' => 'text-gray-900'],
+                    ['label' => 'Menunggu Bayar', 'value' => $stats['menunggu'], 'status' => 'menunggu', 'tone' => 'text-amber-600'],
+                    ['label' => 'Sedang Aktif', 'value' => $stats['aktif'], 'status' => 'aktif', 'tone' => 'text-forest-700'],
+                    ['label' => 'Selesai', 'value' => $stats['selesai'], 'status' => 'selesai', 'tone' => 'text-emerald-700'],
+                ] as $stat)
+                    <a href="{{ route('user.bookings.history', ['status' => $stat['status']]) }}" class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm hover:border-forest-400 transition">
+                        <span class="text-[11px] font-bold text-gray-400 uppercase block">{{ $stat['label'] }}</span>
+                        <span class="text-2xl font-black {{ $stat['tone'] }}">{{ $stat['value'] }}</span>
+                    </a>
+                @endforeach
+            </div>
+
             <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-sm space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                     <h3 class="font-extrabold text-gray-900 text-base">Reservasi Terbaru</h3>

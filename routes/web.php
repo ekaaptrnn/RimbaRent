@@ -57,7 +57,10 @@ Route::get('/reservasi/sukses/{code}', [ReservationController::class, 'success']
 Route::post('/reservasi/sukses/{code}/pay', [ReservationController::class, 'payDummy'])->name('reservation.pay');
 
 Route::get('/cek-booking', [CheckBookingController::class, 'index'])->name('check-booking.index');
-Route::post('/cek-booking', [CheckBookingController::class, 'check'])->name('check-booking.check');
+// Dibatasi 10 percobaan per menit agar kode booking tidak bisa ditebak dengan brute force
+Route::post('/cek-booking', [CheckBookingController::class, 'check'])->middleware('throttle:10,1')->name('check-booking.check');
+Route::get('/cek-booking/{code}', [CheckBookingController::class, 'show'])->name('check-booking.show');
+Route::get('/cek-booking/{code}/kartu', [CheckBookingController::class, 'card'])->name('check-booking.card');
 
 /*
 |--------------------------------------------------------------------------

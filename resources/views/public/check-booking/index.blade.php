@@ -11,34 +11,49 @@
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Cek Status Reservasi</h1>
             <p class="text-gray-500 text-xs sm:text-sm">
-                Masukkan kode reservasi beserta email atau nomor telepon yang digunakan saat memesan untuk melihat tiket dan kartu pengambilan dengan QR code.
+                Masukkan kode booking beserta email <strong>atau</strong> nomor HP yang dipakai saat memesan untuk melihat status dan mencetak kartu serah terima ber-QR.
             </p>
         </div>
 
-        <form method="POST" action="{{ route('check-booking.check') }}" class="space-y-4 pt-2">
+        <form method="POST" action="{{ route('check-booking.check') }}" class="space-y-4 pt-2" novalidate>
             @csrf
             <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1.5">Kode Reservasi Booking</label>
+                <label for="code" class="block text-xs font-bold text-gray-700 mb-1.5">Kode Booking</label>
                 <input
                     type="text"
+                    id="code"
                     name="code"
-                    value="{{ old('code', request('code')) }}"
-                    placeholder="Contoh: RR-261028-XXXX atau RR-DEMO-001"
+                    value="{{ old('code', $prefillCode) }}"
+                    placeholder="RR-YYMMDD-XXXX, contoh: RR-261205-AB12"
+                    maxlength="20"
+                    autocomplete="off"
                     required
-                    class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-mono uppercase focus:ring-2 focus:ring-forest-500 focus:outline-none"
+                    class="w-full px-4 py-3 rounded-xl border {{ $errors->has('code') ? 'border-red-400' : 'border-gray-300' }} text-sm font-mono uppercase focus:ring-2 focus:ring-forest-500 focus:outline-none"
                 >
+                @error('code')
+                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                @else
+                    <p class="text-[11px] text-gray-400 mt-1">Format: RR-tanggal mulai sewa (YYMMDD)-4 karakter. Data demo memakai RR-DEMO-001 s/d RR-DEMO-007.</p>
+                @enderror
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1.5">Email ATAU Nomor Telepon Pemesan</label>
+                <label for="contact" class="block text-xs font-bold text-gray-700 mb-1.5">Email ATAU Nomor HP Pemesan</label>
                 <input
                     type="text"
+                    id="contact"
                     name="contact"
                     value="{{ old('contact') }}"
-                    placeholder="Masukkan alamat email atau nomor telepon"
+                    placeholder="nama@email.com atau 081234567890"
+                    maxlength="150"
                     required
-                    class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-forest-500 focus:outline-none"
+                    class="w-full px-4 py-3 rounded-xl border {{ $errors->has('contact') ? 'border-red-400' : 'border-gray-300' }} text-sm focus:ring-2 focus:ring-forest-500 focus:outline-none"
                 >
+                @error('contact')
+                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                @else
+                    <p class="text-[11px] text-gray-400 mt-1">Nomor HP boleh ditulis 0812..., 62812..., atau +62 812-...</p>
+                @enderror
             </div>
 
             <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-600 hover:bg-forest-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
@@ -49,9 +64,25 @@
 
         <div class="pt-4 border-t border-gray-100 text-center">
             <span class="text-xs text-gray-400">
-                Punya akun RimbaRent? <a href="{{ route('login') }}" class="text-forest-600 font-bold hover:underline">Masuk</a> untuk melihat seluruh riwayat sewa Anda.
+                @auth
+                    Sudah login? Lihat semua booking di <a href="{{ auth()->user()->isUser() ? route('user.bookings.history') : route('staff.bookings.index') }}" class="text-forest-600 font-bold hover:underline">{{ auth()->user()->isUser() ? 'Riwayat Sewa' : 'Panel Transaksi' }}</a>.
+                @else
+                    Punya akun RimbaRent? <a href="{{ route('login') }}" class="text-forest-600 font-bold hover:underline">Masuk</a> untuk melihat seluruh riwayat sewa Anda.
+                @endauth
             </span>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    // Kode booking otomatis huruf besar saat diketik
+    document.getElementById('code').addEventListener('input', (event) => {
+        const input = event.target;
+        const pos = input.selectionStart;
+        input.value = input.value.toUpperCase().replace(/\s+/g, '');
+        input.setSelectionRange(pos, pos);
+    });
+</script>
+@endpush
 @endsection

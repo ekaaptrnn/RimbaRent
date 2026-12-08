@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // RimbaRent beroperasi di WIB. Sebelumnya 'UTC' sehingga created_at tampil 7 jam lebih awal
+    // dibanding paid_at/expires_at yang sudah memakai Asia/Jakarta di service.
+    'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
 
     /*
     |--------------------------------------------------------------------------

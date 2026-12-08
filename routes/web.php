@@ -40,6 +40,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/katalog/{id}', [CatalogController::class, 'show'])->name('catalog.show');
+Route::get('/katalog/{id}/ketersediaan', [CatalogController::class, 'availability'])->name('catalog.availability');
 
 Route::get('/paket', [PackageController::class, 'index'])->name('packages.index');
 
@@ -50,13 +51,17 @@ Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index'
 Route::post('/kontak', [ContactController::class, 'submit'])->name('contact.submit');
 
 Route::get('/reservasi', [ReservationController::class, 'index'])->name('reservation.index');
+Route::get('/reservasi/ketersediaan', [ReservationController::class, 'availability'])->name('reservation.availability');
 Route::post('/reservasi/quote', [ReservationController::class, 'quote'])->name('reservation.quote');
 Route::post('/reservasi', [ReservationController::class, 'store'])->name('reservation.store');
 Route::get('/reservasi/sukses/{code}', [ReservationController::class, 'success'])->name('reservation.success');
 Route::post('/reservasi/sukses/{code}/pay', [ReservationController::class, 'payDummy'])->name('reservation.pay');
 
 Route::get('/cek-booking', [CheckBookingController::class, 'index'])->name('check-booking.index');
-Route::post('/cek-booking', [CheckBookingController::class, 'check'])->name('check-booking.check');
+// Dibatasi 10 percobaan per menit agar kode booking tidak bisa ditebak dengan brute force
+Route::post('/cek-booking', [CheckBookingController::class, 'check'])->middleware('throttle:10,1')->name('check-booking.check');
+Route::get('/cek-booking/{code}', [CheckBookingController::class, 'show'])->name('check-booking.show');
+Route::get('/cek-booking/{code}/kartu', [CheckBookingController::class, 'card'])->name('check-booking.card');
 
 /*
 |--------------------------------------------------------------------------

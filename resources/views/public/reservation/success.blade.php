@@ -78,16 +78,19 @@
         <!-- Payment / next action -->
         <div class="pt-4 max-w-md mx-auto space-y-3">
             @if($isPending)
-                <form method="POST" action="{{ route('reservation.pay', $booking->code) }}">
-                    @csrf
-                    <button type="submit" class="w-full py-4 rounded-2xl bg-forest-600 hover:bg-forest-700 text-white font-extrabold text-sm shadow-lg shadow-forest-600/30 transition flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                        Bayar Sekarang (Simulasi Sandbox)
-                    </button>
-                </form>
-                <p class="text-[11px] text-gray-400">
-                    Simulasi sandbox tanpa potongan uang riil. Klik tombol untuk mengonfirmasi pesanan.
-                </p>
+                @if($booking->payment_proof_path)
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Bukti pembayaran sudah dikirim melalui {{ $booking->payment_method }} dan sedang menunggu verifikasi staff.</div>
+                @else
+                    <form method="POST" enctype="multipart/form-data" action="{{ route('reservation.payment-proof', $booking->code) }}" class="text-left rounded-2xl border border-gray-200 p-4 space-y-3">
+                        @csrf
+                        <p class="text-sm font-extrabold text-gray-900">Kirim Bukti Pembayaran</p>
+                        <label class="block text-xs font-bold text-gray-700">Metode pembayaran</label>
+                        <select name="payment_method" required class="w-full rounded-xl border border-gray-300 p-3 text-sm"><option value="">Pilih metode</option><option value="TRANSFER">Transfer Bank</option><option value="QRIS">QRIS</option></select>
+                        <label class="block text-xs font-bold text-gray-700">Foto bukti transfer / pembayaran (JPG/PNG, maks. 5 MB)</label>
+                        <input type="file" name="proof" accept="image/jpeg,image/png,image/webp" required class="w-full rounded-xl border border-gray-300 p-3 text-xs">
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-forest-600 hover:bg-forest-700 text-white font-extrabold text-sm">Kirim Bukti untuk Diverifikasi</button>
+                    </form>
+                @endif
             @elseif($canPrintCard)
                 <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center gap-2">
                     <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>

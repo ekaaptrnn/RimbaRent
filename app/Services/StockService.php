@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Equipment;
 use App\Models\Package;
 use App\Models\BookingItem;
+use App\Models\EquipmentMaintenance;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -45,12 +46,16 @@ class StockService
             })
             ->sum('qty');
 
-        $available = max(0, $equipment->total_stock - $usedStock);
+        $maintenanceStock = (int) EquipmentMaintenance::where('equipment_id', $equipmentId)
+            ->whereIn('status', ['PENDING', 'IN_PROGRESS'])
+            ->sum('quantity');
+        $available = max(0, $equipment->total_stock - $usedStock - $maintenanceStock);
 
         return [
             'available' => (int) $available,
             'total_stock' => (int) $equipment->total_stock,
             'used_stock' => (int) $usedStock,
+            'maintenance_stock' => (int) ($maintenanceStock ?? 0),
             'equipment_name' => $equipment->name,
         ];
     }

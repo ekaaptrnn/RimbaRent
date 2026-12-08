@@ -30,6 +30,8 @@
         </div>
     </div>
 
+    <div class="flex justify-end"><a href="{{ route('staff.reports.export', ['periode' => $days]) }}" class="inline-flex px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold">Unduh Laporan Excel (CSV)</a></div>
+
     <!-- Charts Row 1: Line Chart & Doughnut Chart -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Daily Rentals Trend (2 cols) -->

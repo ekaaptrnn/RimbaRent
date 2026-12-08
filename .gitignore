@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Temporary local backup files
+/.rimbarent-backup-*/
+/.rimbarent-controller-backup-*/
+
+# Temporary controller repair files
+/rimbarent-controller-repair/

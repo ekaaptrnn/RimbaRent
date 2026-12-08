@@ -10,6 +10,7 @@ use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\ReservationController;
 use App\Http\Controllers\Public\CheckBookingController;
+use App\Http\Controllers\Public\PaymentProofController;
 
 // Auth Controllers
 use App\Http\Controllers\Auth\AuthController;
@@ -26,6 +27,11 @@ use App\Http\Controllers\Staff\StaffInspectionController;
 use App\Http\Controllers\Staff\StaffEquipmentController;
 use App\Http\Controllers\Staff\StaffArticleController;
 use App\Http\Controllers\Staff\StaffReportController;
+use App\Http\Controllers\Staff\StaffPackageController;
+use App\Http\Controllers\Staff\StaffMaintenanceController;
+use App\Http\Controllers\Staff\StaffPaymentController;
+use App\Http\Controllers\Staff\StaffInvoiceController;
+use App\Http\Controllers\Staff\StaffReportExportController;
 
 // Admin Controllers
 use App\Http\Controllers\Admin\AdminUserController;
@@ -55,7 +61,7 @@ Route::get('/reservasi/ketersediaan', [ReservationController::class, 'availabili
 Route::post('/reservasi/quote', [ReservationController::class, 'quote'])->name('reservation.quote');
 Route::post('/reservasi', [ReservationController::class, 'store'])->name('reservation.store');
 Route::get('/reservasi/sukses/{code}', [ReservationController::class, 'success'])->name('reservation.success');
-Route::post('/reservasi/sukses/{code}/pay', [ReservationController::class, 'payDummy'])->name('reservation.pay');
+Route::post('/reservasi/sukses/{code}/bukti-bayar', [PaymentProofController::class, 'store'])->name('reservation.payment-proof');
 
 Route::get('/cek-booking', [CheckBookingController::class, 'index'])->name('check-booking.index');
 // Dibatasi 10 percobaan per menit agar kode booking tidak bisa ditebak dengan brute force
@@ -125,6 +131,20 @@ Route::middleware(['auth', 'role:STAFF,ADMIN'])->prefix('staff')->name('staff.')
     Route::put('/artikel/{id}', [StaffArticleController::class, 'update'])->name('articles.update');
     Route::delete('/artikel/{id}', [StaffArticleController::class, 'destroy'])->name('articles.destroy');
 
+    Route::get('/paket', [StaffPackageController::class, 'index'])->name('packages.index');
+    Route::post('/paket', [StaffPackageController::class, 'store'])->name('packages.store');
+    Route::put('/paket/{id}', [StaffPackageController::class, 'update'])->name('packages.update');
+    Route::delete('/paket/{id}', [StaffPackageController::class, 'destroy'])->name('packages.destroy');
+
+    Route::get('/perawatan', [StaffMaintenanceController::class, 'index'])->name('maintenance.index');
+    Route::post('/perawatan', [StaffMaintenanceController::class, 'store'])->name('maintenance.store');
+    Route::patch('/perawatan/{id}', [StaffMaintenanceController::class, 'update'])->name('maintenance.update');
+
+    Route::get('/pembayaran', [StaffPaymentController::class, 'index'])->name('payments.index');
+    Route::post('/pembayaran/{code}/verifikasi', [StaffPaymentController::class, 'approve'])->name('payments.approve');
+    Route::get('/transaksi/{code}/invoice', [StaffInvoiceController::class, 'show'])->name('bookings.invoice');
+    Route::post('/transaksi/{code}/verifikasi-identitas', [StaffBookingController::class, 'verifyIdentity'])->name('bookings.verify-identity');
+    Route::get('/laporan/export', [StaffReportExportController::class, 'export'])->name('reports.export');
     Route::get('/laporan', [StaffReportController::class, 'index'])->name('reports.index');
 });
 

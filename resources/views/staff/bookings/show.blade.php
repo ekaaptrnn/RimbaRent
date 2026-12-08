@@ -16,6 +16,28 @@
             <p class="text-xs text-gray-500 mt-1">Dibuat pada {{ formatTanggalWaktuID($booking->created_at) }}</p>
         </div>
 
+        @if($booking->status === 'CONFIRMED' && !$booking->identity_verified)
+            <form method="POST" action="{{ route('staff.bookings.verify-identity', $booking->code) }}" class="w-full rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+                @csrf
+                <label class="flex items-start gap-2 text-xs font-bold text-amber-900"><input type="checkbox" name="identity_verified" value="1" required class="mt-0.5"> Saya sudah mencocokkan penyewa dengan KTP asli yang ditunjukkan langsung.</label>
+                <input name="identity_verification_note" placeholder="Catatan verifikasi (opsional, jangan tulis NIK lengkap)" class="w-full border rounded-lg p-2 text-xs">
+                <button class="px-3 py-2 rounded-lg bg-amber-600 text-white text-xs font-bold">Catat Verifikasi Identitas</button>
+                @if($booking->identity_verified)<span class="text-xs text-emerald-700 font-bold">Identitas sudah diverifikasi.</span>@endif
+            </form>
+        @elseif($booking->identity_verified)
+            <span class="text-xs font-bold text-emerald-700">Identitas penyewa sudah diverifikasi.</span>
+        @endif
+        @if($booking->status === 'CONFIRMED' && !$booking->identity_verified)
+            <form method="POST" action="{{ route('staff.bookings.verify-identity', $booking->code) }}" class="w-full rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+                @csrf
+                <label class="flex items-start gap-2 text-xs font-bold text-amber-900"><input type="checkbox" name="identity_verified" value="1" required class="mt-0.5"> Saya sudah mencocokkan penyewa dengan KTP asli yang ditunjukkan langsung.</label>
+                <input name="identity_verification_note" placeholder="Catatan verifikasi (opsional, jangan tulis NIK lengkap)" class="w-full border rounded-lg p-2 text-xs">
+                <button class="px-3 py-2 rounded-lg bg-amber-600 text-white text-xs font-bold">Catat Verifikasi Identitas</button>
+                @if($booking->identity_verified)<span class="text-xs text-emerald-700 font-bold">Identitas sudah diverifikasi.</span>@endif
+            </form>
+        @elseif($booking->identity_verified)
+            <span class="text-xs font-bold text-emerald-700">Identitas penyewa sudah diverifikasi.</span>
+        @endif
         <div class="flex flex-wrap gap-2">
             @if($booking->status === 'CONFIRMED')
                 <form method="POST" action="{{ route('staff.bookings.pickup', $booking->code) }}" onsubmit="return confirm('Tandai alat telah diserahkan dan diambil penyewa?')">
@@ -40,6 +62,8 @@
             <a href="{{ route('check-booking.index') }}?code={{ $booking->code }}" target="_blank" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs hover:bg-gray-50">
                 Lihat Cetak Tiket & QR
             </a>
+            <a href="{{ route('staff.bookings.invoice', $booking->code) }}" target="_blank" class="px-4 py-2.5 rounded-xl border border-forest-300 text-forest-700 font-bold text-xs hover:bg-forest-50">Cetak Invoice</a>
+            <a href="{{ route('staff.bookings.invoice', $booking->code) }}" target="_blank" class="px-4 py-2.5 rounded-xl border border-forest-300 text-forest-700 font-bold text-xs hover:bg-forest-50">Cetak Invoice</a>
         </div>
     </div>
 

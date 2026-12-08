@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\BookingItem;
 use App\Services\InspectionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,10 +47,21 @@ class StaffInspectionController extends Controller
             'items.*.condition' => 'required|in:OK,DAMAGED,LOST',
             'items.*.fine_amount' => 'nullable|integer|min:0',
             'items.*.note' => 'nullable|string',
+            'items.*.evidence_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'handover_note' => 'nullable|string',
         ]);
 
         try {
+            // Simpan foto bukti kerusakan per item sebelum menyelesaikan inspeksi.
+            foreach ($request->input('items', []) as $index => $itemData) {
+                $file = $request->file("items.$index.evidence_file");
+                if ($file && !empty($itemData['item_id'])) {
+                    $item = BookingItem::where('booking_id', $booking->id)->where('id', $itemData['item_id'])->first();
+                    if ($item) {
+                        $item->forceFill(['evidence_path' => $file->store('inspection-evidence', 'public')])->save();
+                    }
+                }
+            }
             $result = $this->inspectionService->inspectReturnedBooking(
                 $booking->id,
                 Auth::id(),

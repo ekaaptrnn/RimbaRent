@@ -56,12 +56,47 @@ class StaffBookingController extends Controller
         return view('staff.bookings.show', compact('booking'));
     }
 
+    /** Record that staff has visually matched the renter against the original identity card. */
+    public function verifyIdentity(Request $request, string $code)
+    {
+        $booking = Booking::where('code', $code)->firstOrFail();
+
+        if ($booking->status !== 'CONFIRMED') {
+            return back()->with('error', 'Verifikasi identitas hanya tersedia untuk booking yang sudah dikonfirmasi.');
+        }
+
+        $data = $request->validate([
+            'identity_verified' => 'required|accepted',
+            'identity_verification_note' => 'nullable|string|max:500',
+        ]);
+
+        $booking->forceFill([
+            'identity_verified' => true,
+            'identity_verification_note' => $data['identity_verification_note'] ?? 'Identitas asli telah dicocokkan oleh staff.',
+        ])->save();
+
+        ActivityLog::create([
+            'id' => (string) Str::uuid(),
+            'actor_id' => Auth::id(),
+            'action' => 'IDENTITY_VERIFIED',
+            'entity' => 'Booking',
+            'entity_id' => $booking->id,
+            'detail' => "Memverifikasi identitas penyewa untuk booking {$booking->code}.",
+        ]);
+
+        return back()->with('success', 'Verifikasi identitas berhasil dicatat. Booking dapat diproses untuk pengambilan.');
+    }
+
     public function markPickedUp(string $code)
     {
         $booking = Booking::where('code', $code)->firstOrFail();
 
         if ($booking->status !== 'CONFIRMED') {
             return back()->with('error', 'Hanya booking berstatus CONFIRMED yang dapat ditandai Diambil.');
+        }
+
+        if (!$booking->identity_verified) {
+            return back()->with('error', 'Cocokkan KTP asli penyewa dan catat verifikasi identitas sebelum menyerahkan alat.');
         }
 
         $booking->update([

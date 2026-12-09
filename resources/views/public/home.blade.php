@@ -171,17 +171,43 @@
                         </button>
                     </div>
 
-                    <!-- Visual Loadout Image Display -->
-                    <div class="h-44 sm:h-48 rounded-2xl overflow-hidden relative border border-forest-700/60 bg-forest-950">
-                        <img id="scrub-image" 
-                             src="/images/packages/paket-solo.jpg" 
-                             alt="Paket Camping RimbaRent" 
-                             class="w-full h-full object-cover transition-opacity duration-300">
-                        <div class="absolute bottom-2 left-2 right-2 p-2 rounded-xl bg-forest-950/90 backdrop-blur-sm border border-forest-800/80 flex items-center justify-between text-[11px] font-mono-tech">
-                            <span class="text-forest-300">Bobot Total: <strong class="text-white" id="scrub-weight">3.2 kg</strong></span>
-                            <span class="text-emerald-400 font-bold" id="scrub-rating">✓ Badai Tropis Teruji</span>
-                        </div>
-                    </div>
+                    
+<!-- Typographic Package Preview -->
+<div class="min-h-[190px] rounded-2xl overflow-hidden relative border border-forest-700/60 bg-[#18311E] p-5 sm:p-6 flex flex-col justify-between">
+    <div class="absolute -right-10 -top-12 w-44 h-44 rounded-full border border-white/10"></div>
+    <div class="absolute -right-2 -top-4 w-28 h-28 rounded-full border border-white/10"></div>
+
+    <div class="relative z-10 flex items-center justify-between gap-3">
+        <span class="text-[10px] font-bold tracking-[0.2em] text-[#D6B77A]">
+            RIMBARENT / FIELD KIT
+        </span>
+        <span class="text-[10px] font-bold text-white/70 border border-white/25 px-2 py-1 rounded">
+            2026
+        </span>
+    </div>
+
+    <div class="relative z-10 py-5">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-[#D6B77A] mb-2">
+            PILIHAN PAKET EKSPEDISI
+        </p>
+        <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            Perlengkapan Siap Berangkat
+        </h3>
+        <p class="text-xs text-forest-200 mt-2 leading-relaxed">
+            Pilih Solo, Duo, atau Family untuk melihat rincian perlengkapan.
+        </p>
+    </div>
+
+    <div class="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-white/15 text-[11px]">
+        <span class="text-forest-200">
+            Bobot: <strong class="text-white" id="scrub-weight">3.2 kg</strong>
+        </span>
+        <span class="text-emerald-400 font-bold" id="scrub-rating">
+            ✓ Badai Tropis Teruji
+        </span>
+    </div>
+</div>
+
 
                     <!-- Gear Manifest Breakdown -->
                     <div class="mt-4 space-y-2 text-xs">
@@ -296,22 +322,38 @@
             @foreach($featuredPackages as $pkg)
                 <div class="field-card rounded-3xl overflow-hidden flex flex-col justify-between transition group">
                     <div>
-                        <!-- Package Header Image -->
-                        <div class="h-48 w-full bg-forest-900 overflow-hidden relative">
-                            <img src="{{ $pkg->image_url ?: '/images/packages/paket-solo.jpg' }}" 
-                                 alt="{{ $pkg->name }}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <div class="absolute top-3 left-3">
-                                <span class="px-2.5 py-1 rounded bg-[#18311E]/90 text-cream-100 font-mono-tech text-[10px] font-bold tracking-wider backdrop-blur-sm border border-forest-700">
-                                    MANIFEST COMPLETE
-                                </span>
-                            </div>
-                            <div class="absolute bottom-3 right-3">
-                                <span class="px-2.5 py-1 rounded bg-white/95 text-gray-900 font-mono-tech text-[10px] font-bold shadow-sm">
-                                    Deposit {{ formatRupiah($pkg->deposit) }}
-                                </span>
-                            </div>
-                        </div>
+                        
+<!-- Typographic Package Header -->
+<div class="relative overflow-hidden bg-[#18311E] px-6 py-6 min-h-[185px] flex flex-col justify-between text-cream-100">
+    <div class="absolute -right-10 -top-12 w-40 h-40 rounded-full border border-white/10"></div>
+
+    <div class="relative z-10 flex items-center justify-between gap-3">
+        <span class="text-[10px] font-bold tracking-[0.2em] text-[#D6B77A]">
+            RIMBARENT / CAMPING GEAR
+        </span>
+        <span class="text-[10px] font-bold border border-white/25 px-2 py-1 rounded">
+            PAKET {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+        </span>
+    </div>
+
+    <div class="relative z-10 py-5">
+        <p class="text-[10px] tracking-[0.18em] text-[#D6B77A] mb-2">
+            EXPEDITION PACKAGE
+        </p>
+        <h3 class="text-2xl font-black leading-snug break-words">
+            {{ $pkg->name }}
+        </h3>
+    </div>
+
+    <div class="relative z-10 flex justify-between gap-3 pt-3 border-t border-white/15 text-[10px]">
+        <span class="text-white/70">
+            {{ $pkg->items->sum('qty') }} Unit Perlengkapan
+        </span>
+        <span class="text-[#D6B77A] font-bold">
+            Deposit {{ formatRupiah($pkg->deposit) }}
+        </span>
+    </div>
+</div>
 
                         <!-- Card Body -->
                         <div class="p-6 sm:p-7">
@@ -467,17 +509,39 @@
             @foreach($recentArticles as $art)
                 <article class="field-card rounded-3xl overflow-hidden flex flex-col justify-between transition group">
                     <div>
-                        <!-- Article Photo -->
-                        <div class="h-48 w-full bg-forest-900 overflow-hidden relative">
-                            <img src="{{ $art->cover_url ?: '/images/articles/pemula.jpg' }}" 
-                                 alt="{{ $art->title }}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <div class="absolute top-3 left-3">
-                                <span class="px-2 py-0.5 rounded bg-forest-950/90 text-cream-100 font-mono-tech text-[10px] font-semibold border border-forest-700">
-                                    {{ formatTanggalID($art->published_at) }}
-                                </span>
-                            </div>
-                        </div>
+                        
+<!-- Typographic Article Header -->
+<div class="relative overflow-hidden bg-[#18311E] px-6 py-6 min-h-[185px] flex flex-col justify-between text-cream-100">
+    <div class="absolute -right-10 -top-12 w-40 h-40 rounded-full border border-white/10"></div>
+
+    <div class="relative z-10 flex items-center justify-between gap-3">
+        <span class="text-[10px] font-bold tracking-[0.2em] text-[#D6B77A]">
+            RIMBARENT JOURNAL
+        </span>
+        <span class="text-[10px] font-bold border border-white/25 px-2 py-1 rounded">
+            ARTIKEL
+        </span>
+    </div>
+
+    <div class="relative z-10 py-5">
+        <p class="text-[10px] tracking-[0.18em] text-[#D6B77A] mb-2">
+            FIELD KNOWLEDGE
+        </p>
+        <h3 class="text-xl font-black leading-snug break-words">
+            {{ $art->title }}
+        </h3>
+    </div>
+
+    <div class="relative z-10 pt-3 border-t border-white/15 flex justify-between gap-3 text-[10px]">
+        <span class="text-white/70">
+            {{ formatTanggalID($art->published_at) }}
+        </span>
+        <span class="text-[#D6B77A] font-bold">
+            PANDUAN OUTDOOR
+        </span>
+    </div>
+</div>
+
 
                         <div class="p-6 sm:p-7">
                             <h3 class="text-lg font-extrabold text-gray-950 mb-2 leading-snug group-hover:text-forest-700 transition">
@@ -573,7 +637,6 @@
         const priceEl = document.getElementById('scrub-price');
         const weightEl = document.getElementById('scrub-weight');
         const ratingEl = document.getElementById('scrub-rating');
-        const imageEl = document.getElementById('scrub-image');
         const ctaEl = document.getElementById('scrub-cta');
         const itemsEl = document.getElementById('scrub-items');
 
@@ -581,7 +644,6 @@
         priceEl.textContent = mode.price;
         weightEl.textContent = mode.weight;
         ratingEl.textContent = mode.rating;
-        imageEl.src = mode.image;
         ctaEl.href = mode.cta;
 
         // Render item list

@@ -120,7 +120,8 @@
                             </button>
 
                             <!-- Dropdown Menu -->
-                            <div class="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 hidden group-hover:block transition-all z-50">
+                            <div class="absolute right-0 top-full w-52 pt-2 hidden group-hover:block group-focus-within:block z-50">
+    <div class="bg-white rounded-xl shadow-xl border border-gray-100 py-2">
                                 @if(auth()->user()->isStaffOrAdmin())
                                     <a href="{{ route('staff.dashboard') }}" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-forest-700 hover:bg-forest-50">
                                         <svg class="w-4 h-4 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -154,6 +155,7 @@
                                         Keluar
                                     </button>
                                 </form>
+                                </div>
                             </div>
                         </div>
                     @else

@@ -22,7 +22,7 @@ class PaymentProofController extends Controller
             'payment_method' => 'required|in:TRANSFER,QRIS',
             'proof' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
-        $path = $request->file('proof')->store('payment-proofs', 'public');
+        $path = $request->file('proof')->store('payment-proofs', 'local');
         $booking->forceFill(['payment_method' => $data['payment_method'], 'payment_proof_path' => $path])->save();
         return back()->with('success', 'Bukti pembayaran berhasil dikirim. Status akan berubah setelah diverifikasi staff.');
     }

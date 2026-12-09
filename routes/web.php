@@ -141,6 +141,7 @@ Route::middleware(['auth', 'role:STAFF,ADMIN'])->prefix('staff')->name('staff.')
     Route::patch('/perawatan/{id}', [StaffMaintenanceController::class, 'update'])->name('maintenance.update');
 
     Route::get('/pembayaran', [StaffPaymentController::class, 'index'])->name('payments.index');
+    Route::get('/pembayaran/{code}/bukti', [StaffPaymentController::class, 'proof'])->name('payments.proof');
     Route::post('/pembayaran/{code}/verifikasi', [StaffPaymentController::class, 'approve'])->name('payments.approve');
     Route::get('/transaksi/{code}/invoice', [StaffInvoiceController::class, 'show'])->name('bookings.invoice');
     Route::post('/transaksi/{code}/verifikasi-identitas', [StaffBookingController::class, 'verifyIdentity'])->name('bookings.verify-identity');
